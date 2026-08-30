@@ -1,0 +1,866 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+
+    <meta charset="UTF-8">
+
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+
+    <title>
+
+        Prediction Result
+
+    </title>
+
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='style.css') }}"
+    >
+
+
+    <!-- Chart.js -->
+
+    <script
+        src="https://cdn.jsdelivr.net/npm/chart.js"
+    ></script>
+
+
+</head>
+
+
+<body>
+
+
+<div class="page">
+
+
+    <!-- =================================
+         NAVBAR
+    ================================== -->
+
+    <nav class="navbar">
+
+
+        <div class="logo">
+
+            🎓 EduPredict
+
+        </div>
+
+
+        <div class="nav-text">
+
+            Prediction Dashboard
+
+        </div>
+
+
+    </nav>
+
+
+
+    <!-- =================================
+         RESULT CONTAINER
+    ================================== -->
+
+    <main class="result-container">
+
+
+        <!-- =================================
+             RESULT HEADING
+        ================================== -->
+
+        <div class="result-heading">
+
+
+            <div class="badge">
+
+                🤖 ML Prediction Complete
+
+            </div>
+
+
+            <h1>
+
+                Your Performance Result
+
+            </h1>
+
+
+            <p>
+
+                Here is the prediction generated
+                by our Random Forest machine
+                learning model.
+
+            </p>
+
+
+        </div>
+
+
+
+        <!-- =================================
+             SCORE CARD
+        ================================== -->
+
+        <section class="score-section">
+
+
+            <div class="score-card">
+
+
+                <div class="score-content">
+
+
+                    <p class="small-title">
+
+                        PREDICTED FINAL SCORE
+
+                    </p>
+
+
+                    <div class="score">
+
+                        {{ prediction }}
+
+                    </div>
+
+
+                    <div class="out-of">
+
+                        out of 100
+
+                    </div>
+
+
+                    <div class="performance-badge">
+
+                        {{ performance }}
+
+                    </div>
+
+
+                </div>
+
+
+
+                <!-- SCORE CHART -->
+
+                <div class="score-chart">
+
+
+                    <canvas
+                        id="scoreChart"
+                    ></canvas>
+
+
+                </div>
+
+
+            </div>
+
+
+        </section>
+
+
+
+        <!-- =================================
+             CHARTS
+        ================================== -->
+
+        <section class="charts-grid">
+
+
+            <!-- STUDENT PROFILE -->
+
+            <div class="chart-card">
+
+
+                <div class="chart-header">
+
+
+                    <h2>
+
+                        Student Profile
+
+                    </h2>
+
+
+                    <p>
+
+                        Your input values used
+                        by the ML model
+
+                    </p>
+
+
+                </div>
+
+
+                <canvas
+                    id="featureChart"
+                ></canvas>
+
+
+            </div>
+
+
+
+            <!-- PERFORMANCE ANALYSIS -->
+
+            <div class="chart-card interpretation">
+
+
+                <div class="chart-header">
+
+
+                    <h2>
+
+                        Performance Analysis
+
+                    </h2>
+
+
+                    <p>
+
+                        Analysis of your
+                        academic profile
+
+                    </p>
+
+
+                </div>
+
+
+
+                <!-- Predicted Score -->
+
+                <div class="analysis-item">
+
+
+                    <span>
+
+                        Predicted Score
+
+                    </span>
+
+
+                    <strong>
+
+                        {{ prediction }}/100
+
+                    </strong>
+
+
+                </div>
+
+
+                <div class="progress">
+
+
+                    <div
+                        class="progress-bar"
+                        style="width: {{ prediction }}%;"
+                    ></div>
+
+
+                </div>
+
+
+
+                <!-- Attendance -->
+
+                <div class="analysis-item">
+
+
+                    <span>
+
+                        Attendance
+
+                    </span>
+
+
+                    <strong>
+
+                        {{ attendance }}%
+
+                    </strong>
+
+
+                </div>
+
+
+                <div class="progress">
+
+
+                    <div
+                        class="progress-bar"
+                        style="width: {{ attendance }}%;"
+                    ></div>
+
+
+                </div>
+
+
+
+                <!-- Previous Score -->
+
+                <div class="analysis-item">
+
+
+                    <span>
+
+                        Previous Score
+
+                    </span>
+
+
+                    <strong>
+
+                        {{ previous_score }}/100
+
+                    </strong>
+
+
+                </div>
+
+
+                <div class="progress">
+
+
+                    <div
+                        class="progress-bar"
+                        style="width: {{ previous_score }}%;"
+                    ></div>
+
+
+                </div>
+
+
+
+                <!-- Assignment -->
+
+                <div class="analysis-item">
+
+
+                    <span>
+
+                        Assignment Score
+
+                    </span>
+
+
+                    <strong>
+
+                        {{ assignment_score }}/100
+
+                    </strong>
+
+
+                </div>
+
+
+                <div class="progress">
+
+
+                    <div
+                        class="progress-bar"
+                        style="width: {{ assignment_score }}%;"
+                    ></div>
+
+
+                </div>
+
+
+            </div>
+
+
+        </section>
+
+
+
+        <!-- =================================
+             STUDENT SUMMARY
+        ================================== -->
+
+        <section class="summary-card">
+
+
+            <div class="chart-header">
+
+
+                <h2>
+
+                    Student Information Summary
+
+                </h2>
+
+
+                <p>
+
+                    Data provided for this prediction
+
+                </p>
+
+
+            </div>
+
+
+
+            <div class="summary-grid">
+
+
+                <!-- Study Hours -->
+
+                <div class="summary-item">
+
+
+                    <span>
+
+                        📚 Study Hours
+
+                    </span>
+
+
+                    <strong>
+
+                        {{ study_hours }} hrs
+
+                    </strong>
+
+
+                </div>
+
+
+
+                <!-- Attendance -->
+
+                <div class="summary-item">
+
+
+                    <span>
+
+                        📅 Attendance
+
+                    </span>
+
+
+                    <strong>
+
+                        {{ attendance }}%
+
+                    </strong>
+
+
+                </div>
+
+
+
+                <!-- Previous Score -->
+
+                <div class="summary-item">
+
+
+                    <span>
+
+                        📝 Previous Score
+
+                    </span>
+
+
+                    <strong>
+
+                        {{ previous_score }}
+
+                    </strong>
+
+
+                </div>
+
+
+
+                <!-- Assignment -->
+
+                <div class="summary-item">
+
+
+                    <span>
+
+                        📖 Assignment Score
+
+                    </span>
+
+
+                    <strong>
+
+                        {{ assignment_score }}
+
+                    </strong>
+
+
+                </div>
+
+
+
+                <!-- Sleep -->
+
+                <div class="summary-item">
+
+
+                    <span>
+
+                        😴 Sleep Hours
+
+                    </span>
+
+
+                    <strong>
+
+                        {{ sleep_hours }} hrs
+
+                    </strong>
+
+
+                </div>
+
+
+
+                <!-- Activities -->
+
+                <div class="summary-item">
+
+
+                    <span>
+
+                        🏆 Activities
+
+                    </span>
+
+
+                    <strong>
+
+                        {{ extracurricular }}
+
+                    </strong>
+
+
+                </div>
+
+
+            </div>
+
+
+        </section>
+
+
+
+        <!-- =================================
+             PERSONALIZED SUGGESTIONS
+        ================================== -->
+
+        <section class="suggestion-card">
+
+
+            <div class="suggestion-header">
+
+
+                <div class="suggestion-icon">
+
+                    💡
+
+                </div>
+
+
+                <div>
+
+
+                    <h2>
+
+                        Personalized Suggestions
+
+                    </h2>
+
+
+                    <p>
+
+                        Recommendations based on
+                        your academic profile
+
+                    </p>
+
+
+                </div>
+
+
+            </div>
+
+
+
+            <!-- Suggestions -->
+
+            <div class="suggestion-list">
+
+
+                {% for suggestion in suggestions %}
+
+
+                <div class="suggestion-item">
+
+
+                    <div class="check-icon">
+
+                        ✓
+
+                    </div>
+
+
+                    <p>
+
+                        {{ suggestion }}
+
+                    </p>
+
+
+                </div>
+
+
+                {% endfor %}
+
+
+            </div>
+
+
+        </section>
+
+
+
+        <!-- =================================
+             BACK BUTTON
+        ================================== -->
+
+        <div class="result-actions">
+
+
+            <a
+                href="/"
+                class="back-btn"
+            >
+
+                ← Predict Another Student
+
+            </a>
+
+
+        </div>
+
+
+    </main>
+
+
+</div>
+
+
+
+<!-- =================================
+     CHART JAVASCRIPT
+================================== -->
+
+<script>
+
+
+    // =================================
+    // PREDICTION VALUE
+    // =================================
+
+    const prediction = {{ prediction }};
+
+
+
+    // =================================
+    // SCORE DOUGHNUT CHART
+    // =================================
+
+    new Chart(
+
+        document.getElementById("scoreChart"),
+
+        {
+
+            type: "doughnut",
+
+
+            data: {
+
+
+                labels: [
+
+                    "Predicted Score",
+
+                    "Remaining"
+
+                ],
+
+
+                datasets: [{
+
+                    data: [
+
+                        prediction,
+
+                        100 - prediction
+
+                    ],
+
+
+                    borderWidth: 0
+
+                }]
+
+            },
+
+
+            options: {
+
+
+                responsive: true,
+
+
+                maintainAspectRatio: false,
+
+
+                cutout: "75%",
+
+
+                plugins: {
+
+
+                    legend: {
+
+                        display: false
+
+                    }
+
+                }
+
+            }
+
+        }
+
+    );
+
+
+
+    // =================================
+    // STUDENT FEATURE BAR CHART
+    // =================================
+
+    new Chart(
+
+        document.getElementById("featureChart"),
+
+        {
+
+
+            type: "bar",
+
+
+            data: {
+
+
+                labels: [
+
+                    "Attendance",
+
+                    "Previous Score",
+
+                    "Assignment Score",
+
+                    "Study Hours",
+
+                    "Sleep Hours"
+
+                ],
+
+
+                datasets: [{
+
+
+                    label: "Student Values",
+
+
+                    data: [
+
+                        {{ attendance }},
+
+                        {{ previous_score }},
+
+                        {{ assignment_score }},
+
+                        {{ study_hours }},
+
+                        {{ sleep_hours }}
+
+                    ],
+
+
+                    borderRadius: 8
+
+
+                }]
+
+            },
+
+
+            options: {
+
+
+                responsive: true,
+
+
+                plugins: {
+
+
+                    legend: {
+
+                        display: false
+
+                    }
+
+                },
+
+
+                scales: {
+
+
+                    y: {
+
+
+                        beginAtZero: true
+
+                    }
+
+                }
+
+            }
+
+        }
+
+    );
+
+
+</script>
+
+
+</body>
+
+</html>

@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>
+        Student Performance Predictor
+    </title>
+
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='style.css') }}"
+    >
+
+</head>
+
+
+<body>
+
+
+<div class="page">
+
+
+    <!-- =================================
+         NAVBAR
+    ================================== -->
+
+    <nav class="navbar">
+
+
+        <div class="logo">
+
+            🎓 EduPredict
+
+        </div>
+
+
+        <div class="nav-text">
+
+            Machine Learning System
+
+        </div>
+
+
+    </nav>
+
+
+
+    <!-- =================================
+         MAIN CONTENT
+    ================================== -->
+
+    <main class="main-container">
+
+
+        <!-- =================================
+             LEFT INTRODUCTION
+        ================================== -->
+
+        <section class="intro">
+
+
+            <div class="badge">
+
+                ✨ AI Powered Prediction
+
+            </div>
+
+
+            <h1>
+
+                Predict Your
+
+                <span>
+                    Academic Performance
+                </span>
+
+            </h1>
+
+
+            <p>
+
+                Enter your academic and lifestyle
+                information and our machine learning
+                model will estimate your final
+                examination score.
+
+            </p>
+
+
+
+            <!-- INFO CARDS -->
+
+            <div class="info-cards">
+
+
+                <div class="info-card">
+
+
+                    <div class="info-icon">
+
+                        🤖
+
+                    </div>
+
+
+                    <div>
+
+                        <h3>
+                            Machine Learning
+                        </h3>
+
+                        <p>
+                            Random Forest Algorithm
+                        </p>
+
+                    </div>
+
+
+                </div>
+
+
+
+                <div class="info-card">
+
+
+                    <div class="info-icon">
+
+                        📊
+
+                    </div>
+
+
+                    <div>
+
+                        <h3>
+                            Data Driven
+                        </h3>
+
+                        <p>
+                            Multiple student factors
+                        </p>
+
+                    </div>
+
+
+                </div>
+
+
+
+                <div class="info-card">
+
+
+                    <div class="info-icon">
+
+                        ⚡
+
+                    </div>
+
+
+                    <div>
+
+                        <h3>
+                            Instant Result
+                        </h3>
+
+                        <p>
+                            Get prediction instantly
+                        </p>
+
+                    </div>
+
+
+                </div>
+
+
+            </div>
+
+
+        </section>
+
+
+
+        <!-- =================================
+             FORM CARD
+        ================================== -->
+
+        <section class="form-card">
+
+
+            <div class="form-header">
+
+
+                <h2>
+
+                    Student Information
+
+                </h2>
+
+
+                <p>
+
+                    Fill in the details below
+
+                </p>
+
+
+            </div>
+
+
+
+            <!-- =================================
+                 FORM
+            ================================== -->
+
+            <form
+                action="/predict"
+                method="POST"
+            >
+
+
+                <div class="form-grid">
+
+
+                    <!-- Study Hours -->
+
+                    <div class="input-group">
+
+
+                        <label>
+
+                            📚 Study Hours / Day
+
+                        </label>
+
+
+                        <input
+                            type="number"
+                            name="study_hours"
+                            step="0.1"
+                            min="0"
+                            max="24"
+                            placeholder="e.g. 6"
+                            required
+                        >
+
+
+                    </div>
+
+
+
+                    <!-- Attendance -->
+
+                    <div class="input-group">
+
+
+                        <label>
+
+                            📅 Attendance (%)
+
+                        </label>
+
+
+                        <input
+                            type="number"
+                            name="attendance"
+                            step="0.1"
+                            min="0"
+                            max="100"
+                            placeholder="e.g. 85"
+                            required
+                        >
+
+
+                    </div>
+
+
+
+                    <!-- Previous Score -->
+
+                    <div class="input-group">
+
+
+                        <label>
+
+                            📝 Previous Score
+
+                        </label>
+
+
+                        <input
+                            type="number"
+                            name="previous_score"
+                            step="0.1"
+                            min="0"
+                            max="100"
+                            placeholder="e.g. 75"
+                            required
+                        >
+
+
+                    </div>
+
+
+
+                    <!-- Assignment Score -->
+
+                    <div class="input-group">
+
+
+                        <label>
+
+                            📖 Assignment Score
+
+                        </label>
+
+
+                        <input
+                            type="number"
+                            name="assignment_score"
+                            step="0.1"
+                            min="0"
+                            max="100"
+                            placeholder="e.g. 80"
+                            required
+                        >
+
+
+                    </div>
+
+
+
+                    <!-- Sleep -->
+
+                    <div class="input-group">
+
+
+                        <label>
+
+                            😴 Sleep Hours
+
+                        </label>
+
+
+                        <input
+                            type="number"
+                            name="sleep_hours"
+                            step="0.1"
+                            min="0"
+                            max="24"
+                            placeholder="e.g. 7"
+                            required
+                        >
+
+
+                    </div>
+
+
+
+                    <!-- Extracurricular -->
+
+                    <div class="input-group">
+
+
+                        <label>
+
+                            🏆 Extracurricular Activities
+
+                        </label>
+
+
+                        <input
+                            type="number"
+                            name="extracurricular"
+                            min="0"
+                            placeholder="e.g. 2"
+                            required
+                        >
+
+
+                    </div>
+
+
+                </div>
+
+
+
+                <!-- PREDICT BUTTON -->
+
+                <button
+                    type="submit"
+                    class="predict-btn"
+                >
+
+
+                    <span>
+
+                        Predict My Performance
+
+                    </span>
+
+
+                    <span class="arrow">
+
+                        →
+
+                    </span>
+
+
+                </button>
+
+
+            </form>
+
+
+
+            <div class="form-footer">
+
+                🔒 Your information is processed
+                locally by the prediction model.
+
+            </div>
+
+
+        </section>
+
+
+    </main>
+
+
+</div>
+
+
+</body>
+
+</html>
